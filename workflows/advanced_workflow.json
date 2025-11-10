@@ -1,0 +1,1496 @@
+{
+  "id": "0706fad6-6459-408b-8f91-c76b8bc51484",
+  "revision": 0,
+  "last_node_id": 291,
+  "last_link_id": 576,
+  "nodes": [
+    {
+      "id": 91,
+      "type": "CR Model Input Switch",
+      "pos": [
+        1018.6743774414062,
+        -192
+      ],
+      "size": [
+        376.37286376953125,
+        78
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model1",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 563
+        },
+        {
+          "name": "model2",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 467
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            299
+          ]
+        },
+        {
+          "name": "show_help",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Model Switch : 1=model 2=model+lora",
+      "properties": {
+        "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+        "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+        "Node name for S&R": "CR Model Input Switch",
+        "aux_id": "Suzie1/ComfyUI_Comfyroll_CustomNodes"
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": 278,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        1435.16943359375,
+        -192.6578826904297
+      ],
+      "size": [
+        684.8263549804688,
+        1253.3038330078125
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 554
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 555
+        }
+      ],
+      "outputs": [],
+      "title": "Image Comparer : image_a=upscaled image | image_b=original image",
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "32142fe476878a354dda6e2d4b5ea98960de3ced",
+        "comparer_mode": "Slide"
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_jrlpk_00015_.png&type=temp&subfolder=&rand=0.9770235583243588"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_jrlpk_00016_.png&type=temp&subfolder=&rand=0.5046545990479928"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 146,
+      "type": "KSampler",
+      "pos": [
+        585.6663818359375,
+        351.4098815917969
+      ],
+      "size": [
+        379.5017395019531,
+        262
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 278
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 561
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 229
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 441
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 556
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            240
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        964927141747183,
+        "randomize",
+        20,
+        5,
+        "dpmpp_sde",
+        "simple",
+        1
+      ]
+    },
+    {
+      "id": 196,
+      "type": "CR Aspect Ratio",
+      "pos": [
+        585.6663818359375,
+        -12.39803409576416
+      ],
+      "size": [
+        378.10614013671875,
+        322
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_factor",
+          "type": "FLOAT",
+          "widget": {
+            "name": "upscale_factor"
+          },
+          "link": 572
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "upscale_factor",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            440,
+            443
+          ]
+        },
+        {
+          "name": "prescale_factor",
+          "type": "FLOAT",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "slot_index": 4,
+          "links": null
+        },
+        {
+          "name": "empty_latent",
+          "type": "LATENT",
+          "slot_index": 5,
+          "links": [
+            441
+          ]
+        },
+        {
+          "name": "show_help",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Resolution",
+      "properties": {
+        "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+        "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+        "Node name for S&R": "CR Aspect Ratio",
+        "aux_id": "Suzie1/ComfyUI_Comfyroll_CustomNodes"
+      },
+      "widgets_values": [
+        720,
+        1080,
+        "custom",
+        "Off",
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": 279,
+      "type": "Seed (rgthree)",
+      "pos": [
+        585.6663818359375,
+        -193.94747924804688
+      ],
+      "size": [
+        378.14910888671875,
+        130
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "SEED",
+          "shape": 3,
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            556,
+            557
+          ]
+        }
+      ],
+      "title": "Seed Generator",
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "32142fe476878a354dda6e2d4b5ea98960de3ced",
+        "randomMax": 1125899906842624,
+        "randomMin": 0
+      },
+      "widgets_values": [
+        -1,
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 270,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -139.0975799560547,
+        -195.2698974609375
+      ],
+      "size": [
+        666.4608764648438,
+        105.74683380126953
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            541,
+            563
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            542,
+            547
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            545,
+            546
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "atomixIllustrious_v30.safetensors"
+      ]
+    },
+    {
+      "id": 209,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        -139.47801208496094,
+        -37.2137451171875
+      ],
+      "size": [
+        668.3764038085938,
+        430
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "model",
+          "type": "MODEL",
+          "link": 541
+        },
+        {
+          "dir": 3,
+          "name": "clip",
+          "type": "CLIP",
+          "link": 542
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "MODEL",
+          "shape": 3,
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            450
+          ]
+        },
+        {
+          "dir": 4,
+          "name": "CLIP",
+          "shape": 3,
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            451
+          ]
+        }
+      ],
+      "title": "Lora Loader",
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "32142fe476878a354dda6e2d4b5ea98960de3ced",
+        "Show Strengths": "Single Strength"
+      },
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {
+          "on": false,
+          "lora": "xl_more_art-full_v1.safetensors",
+          "strength": 0.5,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "MJ52.safetensors",
+          "strength": 0.5,
+          "strengthTwo": null
+        },
+        {
+          "on": true,
+          "lora": "Expressive_H-000001.safetensors",
+          "strength": 0.9,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "Anime Summer Night Style SDXL_LoRA_Pony Diffusion V6 XL.safetensors",
+          "strength": 0.7,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "EpicF1reP0ny.safetensors",
+          "strength": 0.5,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "ponyv6_noobV1_2_adamW-000017.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "ForearmCockPDXL.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "PulenKompot-Venus_Body_IL.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "XenoPulseIL.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {
+          "on": true,
+          "lora": "Dramatic Lighting Slider.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "cybernetic_ill.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {
+          "on": true,
+          "lora": "Atomix_3D_Style_V1.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {
+          "on": false,
+          "lora": "nier2b_agnxl4.safetensors",
+          "strength": 1,
+          "strengthTwo": null
+        },
+        {},
+        ""
+      ]
+    },
+    {
+      "id": 36,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        1018.6743774414062,
+        -64
+      ],
+      "size": [
+        376.6988830566406,
+        60
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "slot_index": 0,
+          "links": [
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "4x-UltraSharp.pth"
+      ]
+    },
+    {
+      "id": 55,
+      "type": "SaveImage",
+      "pos": [
+        585.6663818359375,
+        645.720458984375
+      ],
+      "size": [
+        379.5617980957031,
+        370.57916259765625
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 80
+        }
+      ],
+      "outputs": [],
+      "title": "Save : Original Image",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "preview/ComfyUI"
+      ]
+    },
+    {
+      "id": 283,
+      "type": "CLIPTextEncode",
+      "pos": [
+        384.6670837402344,
+        1062.829345703125
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 571
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 560
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            561,
+            566
+          ]
+        }
+      ],
+      "title": "Positive Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 288,
+      "type": "ImpactFloat",
+      "pos": [
+        1018.765625,
+        48.502403259277344
+      ],
+      "size": [
+        377.8315734863281,
+        58
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": [
+            572
+          ]
+        }
+      ],
+      "title": "Upscale Factor",
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "808b0dedf03534a2594ecb60a9d6305a044efdc2",
+        "Node name for S&R": "ImpactFloat"
+      },
+      "widgets_values": [
+        2
+      ]
+    },
+    {
+      "id": 122,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -139.10047912597656,
+        933.6384887695312
+      ],
+      "size": [
+        666.2857055664062,
+        88
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 547
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            219,
+            229
+          ]
+        }
+      ],
+      "title": "Negitive Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "lazyneg"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [
+        770.6720003542994,
+        1064.7756620602047
+      ],
+      "size": [
+        185.25454330444336,
+        54.93794631958008
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 240
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 545
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            80,
+            442,
+            555,
+            576
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 218,
+      "type": "ImpactImageInfo",
+      "pos": [
+        996.4109318472065,
+        1065.8479011590869
+      ],
+      "size": [
+        210,
+        86
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "IMAGE",
+          "link": 469
+        }
+      ],
+      "outputs": [
+        {
+          "name": "batch",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            470
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "slot_index": 2,
+          "links": [
+            471
+          ]
+        },
+        {
+          "name": "channel",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "Image Info",
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "808b0dedf03534a2594ecb60a9d6305a044efdc2",
+        "Node name for S&R": "ImpactImageInfo"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 197,
+      "type": "ImageScaleBy",
+      "pos": [
+        1124.3597479540372,
+        1065.8342944397918
+      ],
+      "size": [
+        315,
+        102
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 442
+        },
+        {
+          "name": "scale_by",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_by"
+          },
+          "link": 440
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            469
+          ]
+        }
+      ],
+      "title": "Upscale By",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.18",
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "nearest-exact",
+        1
+      ]
+    },
+    {
+      "id": 35,
+      "type": "UltimateSDUpscale",
+      "pos": [
+        1020.2056274414062,
+        158.90196228027344
+      ],
+      "size": [
+        376.8003234863281,
+        694
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 576
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 299
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 566
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 219
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 546
+        },
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 39
+        },
+        {
+          "name": "upscale_by",
+          "type": "FLOAT",
+          "widget": {
+            "name": "upscale_by"
+          },
+          "link": 443
+        },
+        {
+          "name": "tile_width",
+          "type": "INT",
+          "widget": {
+            "name": "tile_width"
+          },
+          "link": 471
+        },
+        {
+          "name": "tile_height",
+          "type": "INT",
+          "widget": {
+            "name": "tile_height"
+          },
+          "link": 470
+        },
+        {
+          "name": "onTrigger",
+          "nameLocked": true,
+          "type": -1,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            554,
+            574
+          ]
+        },
+        {
+          "name": "onExecuted",
+          "nameLocked": true,
+          "type": -1,
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_ultimatesdupscale",
+        "ver": "8642daf6281e4ebbdf2daca18539c0ab6c2c63f4",
+        "Node name for S&R": "UltimateSDUpscale"
+      },
+      "widgets_values": [
+        3,
+        674378597299081,
+        "fixed",
+        8,
+        5,
+        "dpmpp_sde",
+        "simple",
+        0.3,
+        "Chess",
+        1080,
+        3240,
+        8,
+        32,
+        "None",
+        0.99,
+        64,
+        6,
+        16,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 152,
+      "type": "ImpactWildcardEncode",
+      "pos": [
+        -138.30308532714844,
+        396.9524230957031
+      ],
+      "size": [
+        668.1202392578125,
+        484.5413818359375
+      ],
+      "flags": {
+        "collapsed": false,
+        "pinned": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 450
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 451
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 557
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            278,
+            467
+          ]
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            571
+          ]
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "populated_text",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": [
+            560
+          ]
+        }
+      ],
+      "title": "Positive Prompt",
+      "properties": {
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "808b0dedf03534a2594ecb60a9d6305a044efdc2",
+        "Node name for S&R": "ImpactWildcardEncode"
+      },
+      "widgets_values": [
+        "beautiful landscape",
+        "beautiful landscape",
+        "populate",
+        "Select the LoRA to add to the text",
+        "Select the Wildcard to add to the text",
+        561496474232131,
+        "randomize"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 290,
+      "type": "SaveImage",
+      "pos": [
+        1214.631833322332,
+        1066.6196551166054
+      ],
+      "size": [
+        313.4727325439453,
+        270
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 574
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.67"
+      },
+      "widgets_values": [
+        "Bot_AI/user_"
+      ]
+    }
+  ],
+  "links": [
+    [
+      39,
+      36,
+      0,
+      35,
+      5,
+      "UPSCALE_MODEL"
+    ],
+    [
+      80,
+      8,
+      0,
+      55,
+      0,
+      "IMAGE"
+    ],
+    [
+      219,
+      122,
+      0,
+      35,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      229,
+      122,
+      0,
+      146,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      240,
+      146,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      278,
+      152,
+      0,
+      146,
+      0,
+      "MODEL"
+    ],
+    [
+      299,
+      91,
+      0,
+      35,
+      1,
+      "MODEL"
+    ],
+    [
+      440,
+      196,
+      2,
+      197,
+      1,
+      "FLOAT"
+    ],
+    [
+      441,
+      196,
+      5,
+      146,
+      3,
+      "LATENT"
+    ],
+    [
+      442,
+      8,
+      0,
+      197,
+      0,
+      "IMAGE"
+    ],
+    [
+      443,
+      196,
+      2,
+      35,
+      6,
+      "FLOAT"
+    ],
+    [
+      450,
+      209,
+      0,
+      152,
+      0,
+      "MODEL"
+    ],
+    [
+      451,
+      209,
+      1,
+      152,
+      1,
+      "CLIP"
+    ],
+    [
+      467,
+      152,
+      0,
+      91,
+      1,
+      "MODEL"
+    ],
+    [
+      469,
+      197,
+      0,
+      218,
+      0,
+      "IMAGE"
+    ],
+    [
+      470,
+      218,
+      1,
+      35,
+      8,
+      "INT"
+    ],
+    [
+      471,
+      218,
+      2,
+      35,
+      7,
+      "INT"
+    ],
+    [
+      541,
+      270,
+      0,
+      209,
+      0,
+      "MODEL"
+    ],
+    [
+      542,
+      270,
+      1,
+      209,
+      1,
+      "CLIP"
+    ],
+    [
+      545,
+      270,
+      2,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      546,
+      270,
+      2,
+      35,
+      4,
+      "VAE"
+    ],
+    [
+      547,
+      270,
+      1,
+      122,
+      0,
+      "CLIP"
+    ],
+    [
+      554,
+      35,
+      0,
+      278,
+      0,
+      "IMAGE"
+    ],
+    [
+      555,
+      8,
+      0,
+      278,
+      1,
+      "IMAGE"
+    ],
+    [
+      556,
+      279,
+      0,
+      146,
+      4,
+      "INT"
+    ],
+    [
+      557,
+      279,
+      0,
+      152,
+      2,
+      "INT"
+    ],
+    [
+      560,
+      152,
+      3,
+      283,
+      1,
+      "STRING"
+    ],
+    [
+      561,
+      283,
+      0,
+      146,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      563,
+      270,
+      0,
+      91,
+      0,
+      "MODEL"
+    ],
+    [
+      566,
+      283,
+      0,
+      35,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      571,
+      152,
+      1,
+      283,
+      0,
+      "CLIP"
+    ],
+    [
+      572,
+      288,
+      0,
+      196,
+      0,
+      "FLOAT"
+    ],
+    [
+      574,
+      35,
+      0,
+      290,
+      0,
+      "IMAGE"
+    ],
+    [
+      576,
+      8,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Model & Lora",
+      "bounding": [
+        -160,
+        -280,
+        710,
+        1350
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {
+        "pinned": true
+      }
+    },
+    {
+      "id": 2,
+      "title": "Image Generation",
+      "bounding": [
+        560,
+        -280,
+        420,
+        1350
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {
+        "pinned": true
+      }
+    },
+    {
+      "id": 3,
+      "title": "Upscale",
+      "bounding": [
+        990,
+        -280,
+        420,
+        1350
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {
+        "pinned": true
+      }
+    },
+    {
+      "id": 5,
+      "title": "Image Output",
+      "bounding": [
+        1420.0362548828125,
+        -279.93798828125,
+        709.6383666992188,
+        1349.5963134765625
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6303940863128599,
+      "offset": [
+        424.5088330376768,
+        254.27850270426703
+      ]
+    },
+    "info": {
+      "name": "workflow",
+      "author": "",
+      "description": "",
+      "version": "1",
+      "created": "2024-03-02T05:43:41.238Z",
+      "modified": "2024-03-13T02:06:51.732Z",
+      "software": "ComfyUI"
+    },
+    "node_versions": {
+      "ComfyUI_Comfyroll_CustomNodes": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+      "comfy-core": "0.3.18",
+      "ComfyUI_UltimateSDUpscale": "ff3fdfeee03de46d4462211cffd165d27155e858",
+      "rgthree-comfy": "31b784bac495160436a8cd91bf1a856cf01a738e",
+      "ComfyUI-Impact-Pack": "c6056b132d7e155c3ece42b77e08ea45bde1bfef",
+      "ComfyUI-SaveImageWithMetaData": "dc9990fc20c1a8c4041cb090f07b1ffe5cb21cf2"
+    },
+    "frontendVersion": "1.28.8"
+  },
+  "version": 0.4
+}
